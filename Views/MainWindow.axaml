@@ -1,0 +1,56 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Steward.ViewModels"
+        x:Class="Steward.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="Steward"
+        Width="1280" Height="720">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Window.Background>
+        <LinearGradientBrush StartPoint="0%,100%" EndPoint="100%,0%">
+            <GradientStop Color="#176B57" Offset="0"/>
+            <GradientStop Color="#015845" Offset="1"/>
+        </LinearGradientBrush>
+    </Window.Background>
+
+    <Window.Styles>
+        <!-- The look of the three cards -->
+        <Style Selector="Button.card">
+            <Setter Property="Background" Value="#52f4a1"/>
+            <Setter Property="Foreground" Value="#015845"/>
+            <Setter Property="CornerRadius" Value="50"/>
+            <Setter Property="FontSize" Value="56"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Height" Value="274"/>
+            <Setter Property="Width" Value="637"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <!-- Color when the mouse is over a card -->
+        <Style Selector="Button.card:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#7df8ba"/>
+            <Setter Property="Foreground" Value="#015845"/>
+        </Style>
+    </Window.Styles>
+
+    <!-- Viewbox resizes the whole design with the window -->
+    <Viewbox>
+        <Canvas Width="1920" Height="1080">
+            <TextBlock Text="STEWARD" Width="1920" Canvas.Top="24"
+                       TextAlignment="Center" FontSize="100"
+                       FontWeight="Bold" Foreground="#52f4a1"/>
+
+            <Button Classes="card" Content="Mission/Vision"
+                    Canvas.Left="108" Canvas.Top="210"/>
+            <Button Classes="card" Content="Programs"
+                    Canvas.Left="1175" Canvas.Top="210"/>
+            <Button Classes="card" Content="Auxiliaries"
+                    Canvas.Left="641" Canvas.Top="610"/>
+        </Canvas>
+    </Viewbox>
+</Window>
