@@ -1,9 +1,24 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace Steward.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {
+    public string Greeting { get; } = "Welcome to Avalonia!";
+
+    // Empty title means we are on the home screen
     [ObservableProperty]
-    public partial string Greeting { get; set; } = "NIGGERS";
+    [NotifyPropertyChangedFor(nameof(IsHome))]
+    [NotifyPropertyChangedFor(nameof(IsPage))]
+    private string _pageTitle = "";
+
+    public bool IsHome => PageTitle == "";
+    public bool IsPage => !IsHome;
+
+    [RelayCommand]
+    private void Open(string page) => PageTitle = page;
+
+    [RelayCommand]
+    private void Back() => PageTitle = "";
 }
