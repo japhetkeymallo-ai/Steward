@@ -6,45 +6,36 @@ namespace Steward.Services;
 
 public static class Database
 {
-    private static readonly string Folder = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData,
-                                  Environment.SpecialFolderOption.Create),
-        "Steward");
+    private static readonly string DbPath = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "Steward", "steward.db");
 
     private static SqliteConnection Open()
     {
-        Directory.CreateDirectory(Folder);
-
-        var connection = new SqliteConnection($"Data Source={Path.Combine(Folder, "steward.db")}");
+        // ReadWrite means: open my existing database, never create one
+        var connection = new SqliteConnection($"Data Source={DbPath};Mode=ReadWrite");
         connection.Open();
-
-        using var command = connection.CreateCommand();
-        command.CommandText =
-            "CREATE TABLE IF NOT EXISTS Settings (Key TEXT PRIMARY KEY, Value TEXT NOT NULL)";
-        command.ExecuteNonQuery();
-
         return connection;
     }
 
-    // Returns the saved text, or the fallback if nothing is saved yet
-    public static string Get(string key, string fallback)
+    public static (string Mission, string Vision) LoadMissionVision()
     {
         using var connection = Open();
         using var command = connection.CreateCommand();
-        command.CommandText = "SELECT Value FROM Settings WHERE Key = $key";
-        command.Parameters.AddWithValue("$key", key);
-        return command.ExecuteScalar() as string ?? fallback;
+        command.CommandText = "SELECT Mission, Vision FROM MissionVision WHERE Id = 1";
+        using var reader = command.ExecuteReader();
+
+        return reader.Read() ? (reader.GetString(0), reader.GetString(1)) : ("", "");
     }
 
-    public static void Set(string key, string? value)
+    public static void SaveMissionVision(string? mission, string? vision)
     {
         using var connection = Open();
         using var command = connection.CreateCommand();
         command.CommandText =
-            "INSERT INTO Settings (Key, Value) VALUES ($key, $value) " +
-            "ON CONFLICT(Key) DO UPDATE SET Value = $value";
-        command.Parameters.AddWithValue("$key", key);
-        command.Parameters.AddWithValue("$value", value ?? "");
+            "UPDATE MissionVision SET Mission = $mission, Vision = $vision WHERE Id = 1";
+        command.Parameters.AddWithValue("$mission", mission ?? "");
+        command.Parameters.AddWithValue("$vision", vision ?? "");
         command.ExecuteNonQuery();
     }
 }

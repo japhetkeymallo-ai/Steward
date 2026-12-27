@@ -6,10 +6,8 @@ namespace Steward.ViewModels;
 
 public partial class MissionViewModel : ViewModelBase
 {
-    [ObservableProperty] private string _mission = Database.Get("mission", Verse);
-    [ObservableProperty] private string _vision = Database.Get("vision", Verse);
-
-    // Drafts hold the text while editing, so Cancel can discard it
+    [ObservableProperty] private string _mission = "";
+    [ObservableProperty] private string _vision = "";
     [ObservableProperty] private string _missionDraft = "";
     [ObservableProperty] private string _visionDraft = "";
 
@@ -18,6 +16,12 @@ public partial class MissionViewModel : ViewModelBase
     private bool _isEditing;
 
     public bool IsViewing => !IsEditing;
+
+    // Load the saved text when the app starts
+    public MissionViewModel()
+    {
+        (Mission, Vision) = Database.LoadMissionVision();
+    }
 
     [RelayCommand]
     private void Edit()
@@ -30,10 +34,9 @@ public partial class MissionViewModel : ViewModelBase
     [RelayCommand]
     private void Save()
     {
+        Database.SaveMissionVision(MissionDraft, VisionDraft);
         Mission = MissionDraft;
         Vision = VisionDraft;
-        Database.Set("mission", Mission);
-        Database.Set("vision", Vision);
         IsEditing = false;
     }
 
