@@ -79,6 +79,10 @@
                 <views:AuxiliariesView DataContext="{Binding AuxiliariesPage}"/>
             </Border>
 
+            <Border IsVisible="{Binding IsPrograms}">
+                <views:ProgramsView DataContext="{Binding ProgramsPage}"/>
+            </Border>
+
         </Panel>
     </Viewbox>
 </Window>

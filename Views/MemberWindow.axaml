@@ -29,8 +29,8 @@
         <TextBlock Text="Last name"/>
         <TextBox x:Name="LastNameBox"/>
 
-        <TextBlock Text="Birthdate (YYYY-MM-DD)"/>
-        <TextBox x:Name="BirthdateBox" PlaceholderText="2001-01-15"/>
+        <TextBlock Text="Birthdate (Year-Month-Day)"/>
+        <TextBox x:Name="BirthdateBox" PlaceholderText="Year-Month-Day, e.g. 2001-01-15"/>
 
         <TextBlock Text="Demographics"/>
         <ComboBox x:Name="DemographicBox"/>

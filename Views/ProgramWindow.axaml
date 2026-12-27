@@ -1,0 +1,82 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="using:Steward.Models"
+        x:Class="Steward.Views.ProgramWindow"
+        Width="900" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="#015845">
+
+    <Window.Styles>
+        <Style Selector="TextBlock.label">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="Button">
+            <Setter Property="Background" Value="#52f4a1"/>
+            <Setter Property="Foreground" Value="#015845"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="CornerRadius" Value="18"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+    </Window.Styles>
+
+    <StackPanel Margin="24" Spacing="12">
+        <Grid ColumnDefinitions="*,24,*">
+            <!-- Left: event details -->
+            <StackPanel Spacing="6">
+                <TextBlock Classes="label" Text="Name of event"/>
+                <TextBox x:Name="NameBox"/>
+
+                <TextBlock Classes="label" Text="Venue (optional)"/>
+                <TextBox x:Name="VenueBox"/>
+
+                <TextBlock Classes="label" Text="Description (optional)"/>
+                <TextBox x:Name="DescriptionBox" AcceptsReturn="True"
+                         TextWrapping="Wrap" Height="80"/>
+
+                <TextBlock Classes="label" Text="Start date (Year-Month-Day)"/>
+                <TextBox x:Name="StartDateBox" PlaceholderText="Year-Month-Day, e.g. 2027-01-15"/>
+
+                <TextBlock Classes="label" Text="End date (Year-Month-Day)"/>
+                <TextBox x:Name="EndDateBox" PlaceholderText="Year-Month-Day, e.g. 2027-01-17"/>
+
+                <TextBlock Classes="label" Text="Start time (optional, 24-hour)"/>
+                <TextBox x:Name="StartTimeBox" PlaceholderText="Hour:Minute, e.g. 08:00"/>
+
+                <TextBlock Classes="label" Text="End time (optional, 24-hour)"/>
+                <TextBox x:Name="EndTimeBox" PlaceholderText="Hour:Minute, e.g. 17:00"/>
+            </StackPanel>
+
+            <!-- Right: people -->
+            <StackPanel Grid.Column="2" Spacing="6">
+                <TextBlock Classes="label" Text="Assigned staff (one name per line)"/>
+                <TextBox x:Name="StaffBox" AcceptsReturn="True" Height="100"/>
+
+                <TextBlock Classes="label" Text="Assigned members"/>
+                <TextBox x:Name="SearchBox" PlaceholderText="Search name"/>
+                <ComboBox x:Name="DemographicFilter" HorizontalAlignment="Stretch"/>
+                <Button Content="Select all shown" Click="SelectAllClick"/>
+
+                <Border BorderBrush="#52f4a1" BorderThickness="1" Padding="8">
+                    <ScrollViewer Height="200">
+                        <ItemsControl x:Name="MemberList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="models:MemberChoice">
+                                    <CheckBox Content="{Binding Label}" Foreground="White"
+                                              IsChecked="{Binding IsSelected}"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Border>
+                <TextBlock x:Name="SelectedText" Classes="label"/>
+            </StackPanel>
+        </Grid>
+
+        <TextBlock x:Name="ErrorText" Foreground="#ffd166" TextWrapping="Wrap"/>
+
+        <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right">
+            <Button Content="Cancel" Width="120" Click="CancelClick" IsCancel="True"/>
+            <Button Content="Save" Width="120" Click="SaveClick"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

@@ -51,12 +51,20 @@ public static partial class Database
     public static void DeleteMember(long id)
     {
         using var connection = Open();
+        using var transaction = connection.BeginTransaction();
         using var command = connection.CreateCommand();
+        command.Transaction = transaction;
         command.CommandText = """
+            DELETE FROM ProgramMembers
+            WHERE MemberId = $id AND ProgramId IN
+                (SELECT Id FROM Programs WHERE StartDate > date('now', 'localtime'));
+
+            UPDATE ProgramMembers SET MemberId = NULL WHERE MemberId = $id;
             DELETE FROM PhaseHistory WHERE MemberId = $id;
             DELETE FROM Members WHERE Id = $id;
             """;
         command.Parameters.AddWithValue("$id", id);
         command.ExecuteNonQuery();
+        transaction.Commit();
     }
 }

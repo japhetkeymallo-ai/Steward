@@ -49,3 +49,29 @@ INSERT OR IGNORE INTO Demographics (Id, Name) VALUES
 INSERT OR IGNORE INTO Phases (Id, Name) VALUES
     (1, 'Come & See 1'), (2, 'Come & See 2'), (3, 'Follow Me'),
     (4, 'Be With Me'), (5, 'Remain in Me');
+
+CREATE TABLE IF NOT EXISTS Programs (
+    Id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    Name        TEXT NOT NULL,
+    Venue       TEXT,
+    Description TEXT,
+    StartDate   TEXT NOT NULL,   -- Year-Month-Day
+    EndDate     TEXT NOT NULL,   -- Year-Month-Day
+    StartTime   TEXT,            -- Hour:Minute, 24-hour
+    EndTime     TEXT,
+    CHECK (EndDate >= StartDate)
+);
+
+CREATE TABLE IF NOT EXISTS ProgramStaff (
+    Id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    ProgramId INTEGER NOT NULL REFERENCES Programs(Id) ON DELETE CASCADE,
+    Name      TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS ProgramMembers (
+    Id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    ProgramId  INTEGER NOT NULL REFERENCES Programs(Id) ON DELETE CASCADE,
+    MemberId   INTEGER REFERENCES Members(Id) ON DELETE SET NULL,
+    MemberName TEXT NOT NULL,    -- saved copy, stays on the record
+    UNIQUE (ProgramId, MemberId)
+);

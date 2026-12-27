@@ -1,0 +1,175 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Steward.ViewModels"
+             xmlns:models="using:Steward.Models"
+             x:Class="Steward.Views.ProgramsView"
+             x:DataType="vm:ProgramsViewModel">
+
+    <UserControl.Resources>
+        <!-- SVG icon paths -->
+        <StreamGeometry x:Key="EditIcon">M42,27 H26 V59 H58 V43 M38,48 L40,39 L57,22 L64,29 L47,46 Z</StreamGeometry>
+        <StreamGeometry x:Key="CopyIcon">M32,32 H60 V62 H32 Z M32,50 H24 V22 H52 V32</StreamGeometry>
+        <StreamGeometry x:Key="DeleteIcon">M22,30 H62 M35,30 V22 H49 V30 M28,30 L30,62 H54 L56,30 M37,39 V53 M47,39 V53</StreamGeometry>
+        <StreamGeometry x:Key="ViewIcon">M18,42 Q42,18 66,42 Q42,66 18,42 Z M34,42 A8,8 0 1 0 50,42 A8,8 0 1 0 34,42 Z</StreamGeometry>
+        <StreamGeometry x:Key="SearchIcon">M21,37 A16,16 0 1 0 53,37 A16,16 0 1 0 21,37 Z M49,49 L62,62</StreamGeometry>
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <Style Selector="Button.pill">
+            <Setter Property="Background" Value="#52f4a1"/>
+            <Setter Property="Foreground" Value="#015845"/>
+            <Setter Property="FontSize" Value="50"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Width" Value="385"/>
+            <Setter Property="Height" Value="101"/>
+            <Setter Property="CornerRadius" Value="50"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.pill:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#7df8ba"/>
+            <Setter Property="Foreground" Value="#015845"/>
+        </Style>
+
+        <Style Selector="Button.icon">
+            <Setter Property="Background" Value="#015845"/>
+            <Setter Property="Width" Value="84"/>
+            <Setter Property="Height" Value="84"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="CornerRadius" Value="42"/>
+        </Style>
+        <Style Selector="Button.icon:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#1b7a63"/>
+        </Style>
+        <Style Selector="Button.icon:disabled">
+            <Setter Property="Opacity" Value="0.3"/>
+        </Style>
+        <Style Selector="Button.icon:disabled /template/ ContentPresenter">
+            <Setter Property="Background" Value="#015845"/>
+        </Style>
+        <Style Selector="Button.icon Path">
+            <Setter Property="Width" Value="84"/>
+            <Setter Property="Height" Value="84"/>
+            <Setter Property="Stroke" Value="White"/>
+            <Setter Property="StrokeThickness" Value="5"/>
+            <Setter Property="StrokeLineCap" Value="Round"/>
+            <Setter Property="StrokeJoin" Value="Round"/>
+        </Style>
+
+        <Style Selector="ComboBox">
+            <Setter Property="Background" Value="#52f4a1"/>
+            <Setter Property="Foreground" Value="#015845"/>
+            <Setter Property="Width" Value="500"/>
+            <Setter Property="Height" Value="112"/>
+            <Setter Property="CornerRadius" Value="50"/>
+            <Setter Property="Padding" Value="36,0,0,0"/>
+            <Setter Property="FontSize" Value="36"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+
+        <Style Selector="TextBox.search">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="TextBox.search:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="TextBox.search:focus /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <Style Selector="Border.header">
+            <Setter Property="Background" Value="#52f4a1"/>
+            <Setter Property="BorderBrush" Value="Black"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+        </Style>
+        <Style Selector="Border.cell">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="Black"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+        </Style>
+        <Style Selector="Border.header > TextBlock, Border.cell > TextBlock">
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontSize" Value="30"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Border.header > TextBlock">
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Canvas Width="1920" Height="1080">
+        <!-- Top buttons -->
+        <Button Classes="pill" Content="Add" Canvas.Left="139" Canvas.Top="38" Click="AddClick"/>
+        <Button Classes="pill" Content="Mission/Vision" Canvas.Left="1001" Canvas.Top="38"
+                Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).OpenCommand}"
+                CommandParameter="Mission/Vision"/>
+        <Button Classes="pill" Content="Auxiliaries" Canvas.Left="1467" Canvas.Top="38"
+                Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).OpenCommand}"
+                CommandParameter="Auxiliaries"/>
+
+        <!-- Search and status filter -->
+        <Border Canvas.Left="108" Canvas.Top="168" Width="1178" Height="112"
+                Background="#52f4a1" CornerRadius="56">
+            <StackPanel Orientation="Horizontal" Margin="20,0">
+                <Path Data="{StaticResource SearchIcon}" Width="84" Height="84"
+                      Stroke="Black" StrokeThickness="5" StrokeLineCap="Round"/>
+                <TextBox Classes="search" Text="{Binding Search}" PlaceholderText="Search program"
+                         Width="1030" FontSize="38" Foreground="#015845" CaretBrush="#015845"
+                         VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+        <ComboBox Canvas.Left="1322" Canvas.Top="168"
+                  ItemsSource="{Binding Statuses}" SelectedItem="{Binding SelectedStatus}"/>
+
+        <!-- Table header -->
+        <Border Canvas.Left="108" Canvas.Top="324" BorderBrush="Black" BorderThickness="1,1,0,0">
+            <Grid ColumnDefinitions="477,502,764" Height="108">
+                <Border Classes="header"><TextBlock Text="Name"/></Border>
+                <Border Classes="header" Grid.Column="1"><TextBlock Text="Status"/></Border>
+                <Border Classes="header" Grid.Column="2"><TextBlock Text="Actions"/></Border>
+            </Grid>
+        </Border>
+
+        <!-- Table rows -->
+        <ScrollViewer Canvas.Left="108" Canvas.Top="433" Width="1745" Height="550">
+            <ItemsControl ItemsSource="{Binding Programs}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="models:ChurchProgram">
+                        <Border BorderBrush="Black" BorderThickness="1,0,0,0"
+                                HorizontalAlignment="Left">
+                            <Grid ColumnDefinitions="477,502,764" Height="108">
+                                <Border Classes="cell"><TextBlock Text="{Binding Name}" TextWrapping="Wrap"/></Border>
+                                <Border Classes="cell" Grid.Column="1"><TextBlock Text="{Binding Status}"/></Border>
+                                <Border Classes="cell" Grid.Column="2">
+                                    <StackPanel Orientation="Horizontal" Spacing="32"
+                                                HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <Button Classes="icon" ToolTip.Tip="Edit" Click="EditClick">
+                                            <Path Data="{StaticResource EditIcon}"/>
+                                        </Button>
+                                        <Button Classes="icon" ToolTip.Tip="Copy" Click="CopyClick">
+                                            <Path Data="{StaticResource CopyIcon}"/>
+                                        </Button>
+                                        <Button Classes="icon" ToolTip.Tip="Delete" Click="DeleteClick">
+                                            <Path Data="{StaticResource DeleteIcon}"/>
+                                        </Button>
+                                        <Button Classes="icon" ToolTip.Tip="View" Click="ViewClick">
+                                            <Path Data="{StaticResource ViewIcon}"/>
+                                        </Button>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- Program count -->
+        <TextBlock Text="{Binding CountText}" Canvas.Left="108" Canvas.Top="1005"
+                   FontSize="36" FontWeight="Bold" Foreground="#52f4a1"/>
+    </Canvas>
+</UserControl>
