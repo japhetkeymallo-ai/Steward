@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:Steward.ViewModels"
+        xmlns:views="using:Steward.Views"
         x:Class="Steward.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         Title="Steward"
@@ -38,7 +39,7 @@
         </Style>
     </Window.Styles>
 
-        <Viewbox>
+    <Viewbox>
         <Panel Width="1920" Height="1080">
 
             <!-- Home screen -->
@@ -58,8 +59,8 @@
                         Canvas.Left="641" Canvas.Top="610"/>
             </Canvas>
 
-            <!-- Temporary page shared by all three cards -->
-            <Canvas IsVisible="{Binding IsPage}">
+            <!-- Temporary page for Programs and Auxiliaries -->
+            <Canvas IsVisible="{Binding IsOtherPage}">
                 <Button Classes="card" Content="Back"
                         Command="{Binding BackCommand}"
                         Width="260" Height="100" FontSize="40" CornerRadius="30"
@@ -68,6 +69,11 @@
                            TextAlignment="Center" FontSize="90"
                            FontWeight="Bold" Foreground="#52f4a1"/>
             </Canvas>
+
+            <!-- Mission/Vision page: separate from the temporary page -->
+            <Border IsVisible="{Binding IsMission}">
+                <views:MissionView DataContext="{Binding MissionPage}"/>
+            </Border>
 
         </Panel>
     </Viewbox>
