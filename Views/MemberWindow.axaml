@@ -1,0 +1,48 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Steward.Views.MemberWindow"
+        Width="460" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="#015845">
+
+    <Window.Styles>
+        <Style Selector="TextBlock">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="ComboBox">
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        </Style>
+        <Style Selector="Button">
+            <Setter Property="Width" Value="120"/>
+            <Setter Property="Background" Value="#52f4a1"/>
+            <Setter Property="Foreground" Value="#015845"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="CornerRadius" Value="18"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+    </Window.Styles>
+
+    <StackPanel Margin="30" Spacing="8">
+        <TextBlock Text="First name"/>
+        <TextBox x:Name="FirstNameBox"/>
+
+        <TextBlock Text="Last name"/>
+        <TextBox x:Name="LastNameBox"/>
+
+        <TextBlock Text="Birthdate (YYYY-MM-DD)"/>
+        <TextBox x:Name="BirthdateBox" PlaceholderText="2001-01-15"/>
+
+        <TextBlock Text="Demographics"/>
+        <ComboBox x:Name="DemographicBox"/>
+
+        <TextBlock Text="Phase"/>
+        <ComboBox x:Name="PhaseBox"/>
+
+        <TextBlock x:Name="ErrorText" Foreground="#ffd166" TextWrapping="Wrap"/>
+
+        <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right">
+            <Button Content="Cancel" Click="CancelClick" IsCancel="True"/>
+            <Button Content="Save" Click="SaveClick" IsDefault="True"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

@@ -75,6 +75,10 @@
                 <views:MissionView DataContext="{Binding MissionPage}"/>
             </Border>
 
+            <Border IsVisible="{Binding IsAuxiliaries}">
+                <views:AuxiliariesView DataContext="{Binding AuxiliariesPage}"/>
+            </Border>
+
         </Panel>
     </Viewbox>
 </Window>

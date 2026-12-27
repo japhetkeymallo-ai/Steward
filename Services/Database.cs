@@ -4,7 +4,7 @@ using Microsoft.Data.Sqlite;
 
 namespace Steward.Services;
 
-public static class Database
+public static partial class Database
 {
     private static readonly string DbPath = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
