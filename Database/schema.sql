@@ -84,3 +84,7 @@ CREATE TABLE IF NOT EXISTS StaffRoles (
 
 INSERT OR IGNORE INTO Responsibilities (Id, Name) VALUES
     (1, 'Pastoral Staff'), (2, 'Board'), (3, 'Core Group Leader');
+
+INSERT OR IGNORE INTO Responsibilities (Id, Name) VALUES
+    (1, 'Pastoral Staff'), (2, 'Board'), (3, 'Core Group Leader'),
+    (4, 'PAW Team');     -- Praise and Worship Team

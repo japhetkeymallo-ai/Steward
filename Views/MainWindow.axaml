@@ -5,7 +5,9 @@
         x:Class="Steward.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         Title="Steward"
+        Icon="/Assets/steward.ico"
         Width="1280" Height="720">
+        
 
     <Design.DataContext>
         <vm:MainWindowViewModel/>
