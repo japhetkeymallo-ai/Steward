@@ -58,8 +58,13 @@ public static partial class Database
             DELETE FROM ProgramMembers
             WHERE MemberId = $id AND ProgramId IN
                 (SELECT Id FROM Programs WHERE StartDate > date('now', 'localtime'));
+            DELETE FROM ProgramStaff
+            WHERE MemberId = $id AND ProgramId IN
+                (SELECT Id FROM Programs WHERE StartDate > date('now', 'localtime'));
 
             UPDATE ProgramMembers SET MemberId = NULL WHERE MemberId = $id;
+            UPDATE ProgramStaff SET MemberId = NULL WHERE MemberId = $id;
+            DELETE FROM StaffRoles WHERE MemberId = $id;
             DELETE FROM PhaseHistory WHERE MemberId = $id;
             DELETE FROM Members WHERE Id = $id;
             """;

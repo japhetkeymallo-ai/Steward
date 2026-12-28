@@ -36,10 +36,25 @@ public static partial class Database
         return members;
     }
 
+    public static List<(long? MemberId, string Name)> GetProgramStaffLinks(long programId)
+    {
+        using var connection = Open();
+        using var command = connection.CreateCommand();
+        command.CommandText =
+            "SELECT MemberId, Name FROM ProgramStaff WHERE ProgramId = $id ORDER BY Id";
+        command.Parameters.AddWithValue("$id", programId);
+        using var reader = command.ExecuteReader();
+
+        var staff = new List<(long?, string)>();
+        while (reader.Read())
+            staff.Add((reader.IsDBNull(0) ? null : reader.GetInt64(0), reader.GetString(1)));
+        return staff;
+    }
+
     // id is null for a new program
     public static void SaveProgram(long? id, string name, string venue, string description,
         DateTime start, DateTime end, string startTime, string endTime,
-        IEnumerable<string> staff, IEnumerable<(long? MemberId, string Name)> members)
+        IEnumerable<(long? MemberId, string Name)> staff, IEnumerable<(long? MemberId, string Name)> members)
     {
         using var connection = Open();
         using var transaction = connection.BeginTransaction();
@@ -67,8 +82,8 @@ public static partial class Database
 
         foreach (var person in staff)
             Run(connection, transaction,
-                "INSERT INTO ProgramStaff (ProgramId, Name) VALUES ($program, $name)",
-                ("$program", programId), ("$name", person));
+                "INSERT INTO ProgramStaff (ProgramId, MemberId, Name) VALUES ($program, $member, $name)",
+                ("$program", programId), ("$member", person.MemberId), ("$name", person.Name));
 
         foreach (var member in members)
             Run(connection, transaction,

@@ -56,7 +56,10 @@
                         Canvas.Left="1175" Canvas.Top="210"/>
                 <Button Classes="card" Content="Auxiliaries"
                         Command="{Binding OpenCommand}" CommandParameter="Auxiliaries"
-                        Canvas.Left="641" Canvas.Top="610"/>
+                        Canvas.Left="108" Canvas.Top="610"/>
+                <Button Classes="card" Content="Staff"
+                        Command="{Binding OpenCommand}" CommandParameter="Staff"
+                        Canvas.Left="1175" Canvas.Top="610"/>
             </Canvas>
 
             <!-- Temporary page for Programs and Auxiliaries -->
@@ -81,6 +84,10 @@
 
             <Border IsVisible="{Binding IsPrograms}">
                 <views:ProgramsView DataContext="{Binding ProgramsPage}"/>
+            </Border>
+
+            <Border IsVisible="{Binding IsStaff}">
+                <views:StaffView DataContext="{Binding StaffPage}"/>
             </Border>
 
         </Panel>

@@ -13,6 +13,7 @@ public partial class ProgramWindow : Window
 {
     private readonly long? _id;
     private readonly List<MemberChoice> _choices = new();
+    private readonly List<MemberChoice> _staffChoices = new();
     private DateTime? _confirmedPastEnd;
 
     public ProgramWindow() : this(null) { }
@@ -31,7 +32,6 @@ public partial class ProgramWindow : Window
             DescriptionBox.Text = program.Description;
             StartTimeBox.Text = program.StartTime;
             EndTimeBox.Text = program.EndTime;
-            StaffBox.Text = string.Join("\n", Database.GetProgramStaff(program.Id));
 
             // A copy gets new dates
             if (!isCopy)
@@ -48,6 +48,7 @@ public partial class ProgramWindow : Window
         }
 
         LoadChoices(program, isCopy);
+        LoadStaff(program, isCopy);
 
         DemographicFilter.ItemsSource =
             Database.GetDemographicNames().Prepend("All demographics").ToList();
@@ -89,6 +90,44 @@ public partial class ProgramWindow : Window
 
         foreach (var choice in _choices)
             choice.PropertyChanged += (_, _) => UpdateSelectedText();
+    }
+
+    private void LoadStaff(ChurchProgram? program, bool isCopy)
+    {
+        var assigned = program is null
+            ? new List<(long? MemberId, string Name)>()
+            : Database.GetProgramStaffLinks(program.Id);
+        var current = Database.GetStaff();
+
+        foreach (var person in current)
+        {
+            var saved = assigned.FirstOrDefault(a => a.MemberId == person.MemberId);
+            var selected = saved.MemberId is not null;
+
+            _staffChoices.Add(new MemberChoice
+            {
+                MemberId = person.MemberId,
+                Name = selected && !isCopy ? saved.Name : person.FullName,
+                IsSelected = selected
+            });
+        }
+
+        // Keep earlier names on the record
+        if (!isCopy)
+        {
+            foreach (var old in assigned.Where(a => current.All(c => c.MemberId != a.MemberId)))
+            {
+                _staffChoices.Add(new MemberChoice
+                {
+                    MemberId = old.MemberId,
+                    Name = old.Name,
+                    Note = old.MemberId is null ? "not on Staff list" : "no longer staff",
+                    IsSelected = true
+                });
+            }
+        }
+
+        StaffList.ItemsSource = _staffChoices;
     }
 
     private void ApplyFilter()
@@ -154,9 +193,7 @@ public partial class ProgramWindow : Window
             return;
         }
 
-        var staff = (StaffBox.Text ?? "")
-            .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-
+        var staff = _staffChoices.Where(c => c.IsSelected).Select(c => (c.MemberId, c.Name));
         var members = _choices.Where(c => c.IsSelected).Select(c => (c.MemberId, c.Name));
 
         Database.SaveProgram(_id, name, VenueBox.Text?.Trim() ?? "", DescriptionBox.Text?.Trim() ?? "",

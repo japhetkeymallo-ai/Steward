@@ -48,8 +48,19 @@
 
             <!-- Right: people -->
             <StackPanel Grid.Column="2" Spacing="6">
-                <TextBlock Classes="label" Text="Assigned staff (one name per line)"/>
-                <TextBox x:Name="StaffBox" AcceptsReturn="True" Height="100"/>
+                <TextBlock Classes="label" Text="Assigned staff"/>
+                <Border BorderBrush="#52f4a1" BorderThickness="1" Padding="8">
+                    <ScrollViewer Height="100">
+                        <ItemsControl x:Name="StaffList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="models:MemberChoice">
+                                    <CheckBox Content="{Binding Label}" Foreground="White"
+                                              IsChecked="{Binding IsSelected}"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Border>
 
                 <TextBlock Classes="label" Text="Assigned members"/>
                 <TextBox x:Name="SearchBox" PlaceholderText="Search name"/>

@@ -1,0 +1,66 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="using:Steward.Models"
+        x:Class="Steward.Views.StaffWindow"
+        Width="480" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="#015845">
+
+    <Window.Styles>
+        <Style Selector="TextBlock.label">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="Button">
+            <Setter Property="Width" Value="120"/>
+            <Setter Property="Background" Value="#52f4a1"/>
+            <Setter Property="Foreground" Value="#015845"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="CornerRadius" Value="18"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+    </Window.Styles>
+
+    <StackPanel Margin="24" Spacing="8">
+        <TextBlock x:Name="NameText" Classes="label" FontSize="22" FontWeight="Bold"/>
+
+        <!-- Only shown when selecting members -->
+        <StackPanel x:Name="MemberPanel" Spacing="6">
+            <TextBlock Classes="label" Text="Select members"/>
+            <TextBox x:Name="SearchBox" PlaceholderText="Search name"/>
+            <ComboBox x:Name="DemographicFilter" HorizontalAlignment="Stretch"/>
+            <Border BorderBrush="#52f4a1" BorderThickness="1" Padding="8">
+                <ScrollViewer Height="180">
+                    <ItemsControl x:Name="MemberList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="models:MemberChoice">
+                                <CheckBox Content="{Binding Label}" Foreground="White"
+                                          IsChecked="{Binding IsSelected}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+        </StackPanel>
+
+        <TextBlock Classes="label" Text="Responsibilities and date appointed (Year-Month-Day)"/>
+        <ItemsControl x:Name="RoleList">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:RoleChoice">
+                    <StackPanel Spacing="4" Margin="0,0,0,8">
+                        <CheckBox Content="{Binding Name}" Foreground="White"
+                                  IsChecked="{Binding IsSelected}"/>
+                        <TextBox Text="{Binding Date}" IsVisible="{Binding IsSelected}"
+                                 PlaceholderText="Year-Month-Day, e.g. 2026-01-15"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <TextBlock x:Name="ErrorText" Foreground="#ffd166" TextWrapping="Wrap"/>
+
+        <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right">
+            <Button Content="Cancel" Click="CancelClick" IsCancel="True"/>
+            <Button Content="Save" Click="SaveClick" IsDefault="True"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

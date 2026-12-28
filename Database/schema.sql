@@ -65,13 +65,22 @@ CREATE TABLE IF NOT EXISTS Programs (
 CREATE TABLE IF NOT EXISTS ProgramStaff (
     Id        INTEGER PRIMARY KEY AUTOINCREMENT,
     ProgramId INTEGER NOT NULL REFERENCES Programs(Id) ON DELETE CASCADE,
-    Name      TEXT NOT NULL
+    Name      TEXT NOT NULL,     -- saved copy, stays on the record
+    MemberId  INTEGER REFERENCES Members(Id) ON DELETE SET NULL
 );
 
-CREATE TABLE IF NOT EXISTS ProgramMembers (
-    Id         INTEGER PRIMARY KEY AUTOINCREMENT,
-    ProgramId  INTEGER NOT NULL REFERENCES Programs(Id) ON DELETE CASCADE,
-    MemberId   INTEGER REFERENCES Members(Id) ON DELETE SET NULL,
-    MemberName TEXT NOT NULL,    -- saved copy, stays on the record
-    UNIQUE (ProgramId, MemberId)
+CREATE TABLE IF NOT EXISTS Responsibilities (
+    Id   INTEGER PRIMARY KEY,
+    Name TEXT NOT NULL UNIQUE
 );
+
+-- One row for each responsibility a member holds
+CREATE TABLE IF NOT EXISTS StaffRoles (
+    MemberId         INTEGER NOT NULL REFERENCES Members(Id) ON DELETE CASCADE,
+    ResponsibilityId INTEGER NOT NULL REFERENCES Responsibilities(Id),
+    DateAppointed    TEXT NOT NULL,     -- Year-Month-Day
+    PRIMARY KEY (MemberId, ResponsibilityId)
+);
+
+INSERT OR IGNORE INTO Responsibilities (Id, Name) VALUES
+    (1, 'Pastoral Staff'), (2, 'Board'), (3, 'Core Group Leader');

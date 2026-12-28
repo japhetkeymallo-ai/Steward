@@ -12,7 +12,17 @@ public static partial class Database
 
     private static SqliteConnection Open()
     {
-        // ReadWrite means: open my existing database, never create one
+        // First run: copy the clean database that came with the app
+        if (!File.Exists(DbPath))
+        {
+            var starter = Path.Combine(AppContext.BaseDirectory, "steward.db");
+            if (File.Exists(starter))
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(DbPath)!);
+                File.Copy(starter, DbPath);
+            }
+        }
+
         var connection = new SqliteConnection($"Data Source={DbPath};Mode=ReadWrite");
         connection.Open();
         return connection;

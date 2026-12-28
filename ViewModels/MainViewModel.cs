@@ -14,6 +14,7 @@ public partial class MainViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(IsMission))]
     [NotifyPropertyChangedFor(nameof(IsAuxiliaries))]
     [NotifyPropertyChangedFor(nameof(IsPrograms))]
+    [NotifyPropertyChangedFor(nameof(IsStaff))]
     [NotifyPropertyChangedFor(nameof(IsOtherPage))]
     private string _pageTitle = "";
 
@@ -22,14 +23,22 @@ public partial class MainViewModel : ViewModelBase
     public bool IsMission => PageTitle == "Mission/Vision";
     public bool IsAuxiliaries => PageTitle == "Auxiliaries";
     public bool IsPrograms => PageTitle == "Programs";
-    public bool IsOtherPage => IsPage && !IsMission && !IsAuxiliaries && !IsPrograms;
+    public bool IsStaff => PageTitle == "Staff";
+    public bool IsOtherPage => IsPage && !IsMission && !IsAuxiliaries && !IsPrograms && !IsStaff;
 
     public MissionViewModel MissionPage { get; } = new();
     public AuxiliariesViewModel AuxiliariesPage { get; } = new();
     public ProgramsViewModel ProgramsPage { get; } = new();
+    public StaffViewModel StaffPage { get; } = new();
 
     [RelayCommand]
-    private void Open(string page) => PageTitle = page;
+    private void Open(string page)
+    {
+        if (page == "Auxiliaries") AuxiliariesPage.Load();
+        if (page == "Programs") ProgramsPage.Load();
+        if (page == "Staff") StaffPage.Load();
+        PageTitle = page;
+    }
 
     [RelayCommand]
     private void Back() => PageTitle = "";

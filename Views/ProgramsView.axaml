@@ -104,12 +104,15 @@
     <Canvas Width="1920" Height="1080">
         <!-- Top buttons -->
         <Button Classes="pill" Content="Add" Canvas.Left="139" Canvas.Top="38" Click="AddClick"/>
-        <Button Classes="pill" Content="Mission/Vision" Canvas.Left="1001" Canvas.Top="38"
+        <Button Classes="pill" Content="Mission/Vision" Width="340" FontSize="40" Canvas.Left="737" Canvas.Top="38"
                 Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).OpenCommand}"
                 CommandParameter="Mission/Vision"/>
-        <Button Classes="pill" Content="Auxiliaries" Canvas.Left="1467" Canvas.Top="38"
+        <Button Classes="pill" Content="Auxiliaries" Width="340" FontSize="40" Canvas.Left="1109" Canvas.Top="38"
                 Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).OpenCommand}"
                 CommandParameter="Auxiliaries"/>
+        <Button Classes="pill" Content="Staff" Width="340" FontSize="40" Canvas.Left="1481" Canvas.Top="38"
+                Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).OpenCommand}"
+                CommandParameter="Staff"/>
 
         <!-- Search and status filter -->
         <Border Canvas.Left="108" Canvas.Top="168" Width="1178" Height="112"
