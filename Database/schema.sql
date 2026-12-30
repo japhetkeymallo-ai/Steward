@@ -88,3 +88,11 @@ INSERT OR IGNORE INTO Responsibilities (Id, Name) VALUES
 INSERT OR IGNORE INTO Responsibilities (Id, Name) VALUES
     (1, 'Pastoral Staff'), (2, 'Board'), (3, 'Core Group Leader'),
     (4, 'PAW Team');     -- Praise and Worship Team
+
+CREATE TABLE IF NOT EXISTS ProgramMembers (
+    Id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    ProgramId  INTEGER NOT NULL REFERENCES Programs(Id) ON DELETE CASCADE,
+    MemberId   INTEGER REFERENCES Members(Id) ON DELETE SET NULL,
+    MemberName TEXT NOT NULL,
+    UNIQUE (ProgramId, MemberId)
+);
